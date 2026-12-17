@@ -1,5 +1,5 @@
-ARG NGINX_VERSION=1.30.7
-ARG NGINX_TARBALL_SHA256=2565b5c837050e958f70fb0f73c48e2bca4542ad349fd356f46fb0c72610bc6e
+ARG NGINX_VERSION=1.30.9
+ARG NGINX_TARBALL_SHA256=ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039
 ARG NGX_CACHE_PURGE_COMMIT=285354eddd5675c765ba2b79dac09f5d3065b22f
 
 FROM nginx:${NGINX_VERSION}-alpine AS builder
@@ -34,8 +34,7 @@ RUN cd nginx-${NGINX_VERSION} \
  && ./configure --with-compat --add-dynamic-module=../ngx_cache_purge \
  && make modules
 
-# La imagen unprivileged se baja de GHCR: nginx la publica ahí y en ECR, pero dejó de subirla a
-# Docker Hub (nginxinc/nginx-unprivileged no tiene 1.30.7, que corrige CVE-2026-123007 y CVE-2026-123633).
+# La imagen unprivileged se baja de GHCR, donde NGINX publica las versiones nuevas.
 FROM ghcr.io/nginx/nginx-unprivileged:${NGINX_VERSION}-alpine
 ARG NGINX_VERSION
 
